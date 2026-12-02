@@ -208,9 +208,9 @@ export const v14 = [
         commands: [
           "sdb disconnect 192.168.88.108 && sdb connect 192.168.88.108",
           "tizen package --type wgt --output ./ --sign Ruslan7 -- ./source",
-          "mv The\ App.wgt com.apptheapp_14.0.12-build.9-debug.wgt",
-          "tizen package --type wgt --sign Ruslan7 -- ./com.apptheapp_14.0.12-build.9-debug.wgt",
-          "tizen install -t UE43AU7100UXCE --name ./com.watchnow.yestv_4.0.10-build.44-debug.wgt",
+          "mv Pure\ Flix.wgt com.apppureflix_10.4.99-build.117-debug.wgt",
+          "tizen package --type wgt --sign Ruslan7 -- ./com.apppureflix_10.4.99-build.117-debug.wgt",
+          "tizen install -t UE43AU7100UXCE --name ./com.apppureflix_10.4.99-build.117-debug.wgt",
         ],
       },
     ],
