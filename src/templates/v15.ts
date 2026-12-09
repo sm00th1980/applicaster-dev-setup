@@ -146,7 +146,7 @@ export const v15 = [
         commands: [
           "cd ${HOME}/projects/applicaster/firetv/QuickBrick",
           "git reset --hard HEAD && git clean -xfd",
-          "nvm use 20",
+          "nvm use 24",
           "yarn && yarn zapplicaster prepare -a <APP_ID>",
           '/bin/bash -c "$(curl -fsSL https://applicaster-dev-setup.vercel.app/setup/androidtv/setup.sh)"',
           "yarn start",
@@ -174,6 +174,7 @@ export const v15 = [
           "cd ${HOME}/projects/applicaster/firetv/QuickBrick",
           "rm -f ./android/main.hbc",
           "rm -f ../zapp-platform-android/app/build/outputs/apk/tvAmazon/release/app-tv-amazon-release.apk",
+          "nvm use 24",
           "yarn build:ts && yarn build:android_tv && yarn build:hermes:android",
           "cp ./android/main.hbc ../zapp-platform-android/app/src/tvAmazon/assets",
           "cd ${HOME}/projects/applicaster/androidtv/zapp-platform-android",
