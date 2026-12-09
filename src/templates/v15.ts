@@ -8,6 +8,7 @@ export const v15 = [
         commands: [
           "cd ${HOME}/projects/applicaster/ios/QuickBrick",
           "git reset --hard HEAD && git clean -xfd",
+          "nvm use 24",
           "yarn && yarn zapplicaster prepare -a <APP_ID>",
           '/bin/bash -c "$(curl -fsSL https://applicaster-dev-setup.vercel.app/setup/ios/v15/setup.sh)"',
           "yarn start",
@@ -19,6 +20,7 @@ export const v15 = [
           "cd ${HOME}/projects/applicaster/ios/ZappAppleBuilder/ZappiOS/",
           "git reset --hard HEAD && git clean -xfd",
           "git checkout 10.0.1",
+          "nvm use 24",
           "rvm use 3.4.1 && zapptool -vi <APP_ID> -rn localhost:8081 -pu",
         ],
       },
@@ -86,6 +88,7 @@ export const v15 = [
           "cd ${HOME}/projects/applicaster/tvos/ZappAppleBuilder/ZappTvOS/",
           "git reset --hard HEAD && git clean -xfd",
           "git checkout 10.0.1",
+          "nvm use 24",
           "rvm use 3.4.1 && zapptool -vi <APP_ID> -rn localhost:8081 -pu",
         ],
       },
