@@ -49,6 +49,10 @@ export function explainCommand(command: string): string {
     return "We pull the latest commits.";
   }
 
+  if (command.startsWith("nvm use ")) {
+    return `We switch to Node ${command.slice("nvm use ".length)}.`;
+  }
+
   if (command.includes("react-native-tvos")) {
     return "We install the tvOS React Native build, then prepare the app.";
   }

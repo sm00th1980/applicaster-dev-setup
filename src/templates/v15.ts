@@ -192,6 +192,7 @@ export const v15 = [
         commands: [
           "cd ${HOME}/projects/applicaster/samsung/QuickBrick",
           "git reset --hard HEAD && git clean -xfd",
+          "nvm use 24",
           "yarn && yarn zapplicaster prepare -a <APP_ID>",
           "yarn start:web",
         ],
@@ -200,6 +201,7 @@ export const v15 = [
         name: "TS and build",
         commands: [
           "cd ${HOME}/projects/applicaster/samsung/QuickBrick",
+          "nvm use 24",
           'yarn build:ts && NODE_OPTIONS="--openssl-legacy-provider --use-openssl-ca" yarn build:web',
         ],
       },
