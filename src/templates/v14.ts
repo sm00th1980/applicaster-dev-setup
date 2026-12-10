@@ -18,7 +18,7 @@ export const v14 = [
         commands: [
           "cd ${HOME}/projects/applicaster/ios/ZappAppleBuilder/ZappiOS/",
           "git reset --hard HEAD && git clean -xfd",
-          "git fetch --tags --quiet",
+          "git fetch --tags --force --quiet",
           "git checkout \"$(git tag --sort=-v:refname | grep -m1 -E '^10\\.0\\.[0-9]+$')\"",
           "rvm use 3.4.1 && zapptool -vi <APP_ID> -rn localhost:8081 -pu",
         ],
@@ -84,7 +84,7 @@ export const v14 = [
         commands: [
           "cd ${HOME}/projects/applicaster/tvos/ZappAppleBuilder/ZappTvOS/",
           "git reset --hard HEAD && git clean -xfd",
-          "git fetch --tags --quiet",
+          "git fetch --tags --force --quiet",
           "git checkout \"$(git tag --sort=-v:refname | grep -m1 -E '^10\\.0\\.[0-9]+$')\"",
           "rvm use 3.4.1 && zapptool -vi <APP_ID> -rn localhost:8081 -pu",
         ],

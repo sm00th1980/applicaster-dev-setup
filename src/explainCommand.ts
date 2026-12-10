@@ -32,8 +32,8 @@ export function explainCommand(command: string): string {
     return "We are switching to the latest tag.";
   }
 
-  if (command === "git fetch --tags --quiet") {
-    return "We fetch the tags published on the remote.";
+  if (command.startsWith("git fetch --tags")) {
+    return "We fetch the tags published on the remote, replacing the local copies of tags that were moved upstream.";
   }
 
   if (command.includes("git tag --sort=-v:refname")) {
