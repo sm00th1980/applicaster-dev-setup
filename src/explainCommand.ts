@@ -32,6 +32,14 @@ export function explainCommand(command: string): string {
     return "We are switching to the latest tag.";
   }
 
+  if (command === "git fetch --tags --quiet") {
+    return "We fetch the tags published on the remote.";
+  }
+
+  if (command.includes("git tag --sort=-v:refname")) {
+    return "We switch to the newest stable 10.0.x tag.";
+  }
+
   if (command === "git checkout master") {
     return "We switch to master.";
   }
