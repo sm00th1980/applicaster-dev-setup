@@ -1,24 +1,21 @@
-import { v14 } from "./v14";
-import { v15 } from "./v15";
-import { v16 } from "./v16";
-import { v17 } from "./v17";
+import { android } from "./android";
+import { androidtv } from "./androidtv";
+import { firetv } from "./firetv";
+import { ios } from "./ios";
+import { lg } from "./lg";
+import { samsung } from "./samsung";
+import { tvos } from "./tvos";
+import type { PlatformTemplate, PlatformTemplates } from "./types";
 
-export type CommandLine = string;
-
-export type CommandGroup = {
-  name: string;
-  commands: CommandLine[];
-};
-
-export type PlatformTemplate = {
-  id: string;
-  name: string;
-  groups: CommandGroup[];
-};
-
-export type QuickBrickVersion = "v15" | "v14" | "v16" | "v17";
-
-export type PlatformTemplates = Record<QuickBrickVersion, PlatformTemplate[]>;
+export type {
+  CommandLine,
+  CommandGroup,
+  PlatformId,
+  PlatformTemplate,
+  PlatformTemplates,
+  PlatformVersions,
+  QuickBrickVersion,
+} from "./types";
 
 function generateCommandLine(line: string, appId: string): string {
   return line.replaceAll("<APP_ID>", appId);
@@ -38,8 +35,11 @@ export function generateCommands(
 }
 
 export const platformTemplates: PlatformTemplates = {
-  v15,
-  v14,
-  v16,
-  v17,
+  ios,
+  android,
+  tvos,
+  androidtv,
+  firetv,
+  samsung,
+  lg,
 };

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { z } from "zod";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
@@ -13,6 +13,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import {
   platformTemplates,
   generateCommands,
+  type PlatformId,
   type PlatformTemplate,
   type QuickBrickVersion,
 } from "./templates";
@@ -20,7 +21,7 @@ import { explainCommand } from "./explainCommand";
 
 const uuidSchema = z.string().uuid();
 
-const PLATFORM_ORDER = [
+const PLATFORM_ORDER: PlatformId[] = [
   "ios",
   "android",
   "tvos",
@@ -49,15 +50,12 @@ function App() {
   const [appId, setAppId] = useState<string>("");
   const [appIdError, setAppIdError] = useState<string>("");
 
-  const [selectedPlatform, setSelectedPlatform] = useState<string>(
+  const [selectedPlatform, setSelectedPlatform] = useState<PlatformId>(
     PLATFORM_ORDER[0],
   );
 
   const [selectedVersion, setSelectedVersion] =
     useState<QuickBrickVersion>("v17");
-  const [generatedTemplates, setGeneratedTemplates] = useState<
-    PlatformTemplate[]
-  >([]);
   const [copiedState, setCopiedState] = useState<{
     type: "line" | "group";
     platformId: string;
@@ -80,18 +78,14 @@ function App() {
     }
   }, []);
 
-  // Generate commands when appId or version changes
-  useEffect(() => {
-    if (appId && !appIdError) {
-      const templates = platformTemplates[selectedVersion];
-      const generated = templates.map((template) =>
-        generateCommands(template, appId),
-      );
-      setGeneratedTemplates(generated);
-    } else {
-      setGeneratedTemplates([]);
-    }
-  }, [appId, appIdError, selectedVersion]);
+  // Generate commands for the selected platform and version
+  const chosenTemplate = useMemo((): PlatformTemplate | null => {
+    if (!appId || appIdError) return null;
+    return generateCommands(
+      platformTemplates[selectedPlatform][selectedVersion],
+      appId,
+    );
+  }, [appId, appIdError, selectedPlatform, selectedVersion]);
 
   const validateAppId = useCallback((value: string) => {
     const result = uuidSchema.safeParse(value);
@@ -171,10 +165,6 @@ function App() {
     return false;
   };
 
-  const chosenTemplate = generatedTemplates.filter(
-    (t) => selectedPlatform === t.id,
-  )[0];
-
   return (
     <Container className="py-4">
       <Row className="mb-4">
@@ -209,7 +199,7 @@ function App() {
             <Form.Select
               value={selectedPlatform}
               onChange={(e) => {
-                setSelectedPlatform(e.target.value);
+                setSelectedPlatform(e.target.value as PlatformId);
               }}
             >
               {PLATFORM_ORDER.map((platformId) => (

@@ -1,14 +1,11 @@
 import { explainCommand } from "./explainCommand.ts";
-import { v14 } from "./templates/v14.ts";
-import { v15 } from "./templates/v15.ts";
-import { v16 } from "./templates/v16.ts";
-import { v17 } from "./templates/v17.ts";
+import { platformTemplates } from "./templates/index.ts";
 
-const commands = [v14, v15, v16, v17].flatMap((platforms) =>
-  platforms.flatMap((platform) =>
+const commands = Object.values(platformTemplates)
+  .flatMap((versions) => Object.values(versions))
+  .flatMap((platform) =>
     platform.groups.flatMap((group) => group.commands),
-  ),
-);
+  );
 
 const missing = commands.filter(
   (command) => explainCommand(command) === "Run this command.",
