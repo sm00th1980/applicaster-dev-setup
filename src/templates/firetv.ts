@@ -85,7 +85,8 @@ export const firetv: PlatformVersions = {
           },
           {
             cmd: "yarn build:ts && yarn build:android_tv && yarn build:hermes:android",
-            comment: "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
+            comment:
+              "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
           },
           {
             cmd: "cp ./android/main.hbc ../zapp-platform-android/app/src/tvAmazon/assets",
@@ -199,7 +200,8 @@ export const firetv: PlatformVersions = {
           },
           {
             cmd: "yarn build:ts && yarn build:android_tv && yarn build:hermes:android",
-            comment: "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
+            comment:
+              "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
           },
           {
             cmd: "cp ./android/main.hbc ../zapp-platform-android/app/src/tvAmazon/assets",
@@ -321,7 +323,8 @@ export const firetv: PlatformVersions = {
           },
           {
             cmd: "yarn build:ts && yarn build:android_tv && yarn build:hermes:android",
-            comment: "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
+            comment:
+              "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
           },
           {
             cmd: "cp ./android/main.hbc ../zapp-platform-android/app/src/tvAmazon/assets",
@@ -439,7 +442,8 @@ export const firetv: PlatformVersions = {
           },
           {
             cmd: "yarn build:ts && yarn build:android_tv && yarn build:hermes:android",
-            comment: "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
+            comment:
+              "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
           },
           {
             cmd: "cp ./android/main.hbc ../zapp-platform-android/app/src/tvAmazon/assets",

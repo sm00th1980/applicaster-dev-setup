@@ -22,7 +22,8 @@ export const tvos: PlatformVersions = {
           },
           {
             cmd: "yarn && yarn add react-native@npm:react-native-tvos@0.77.2-1 && yarn zapplicaster prepare -a -b <APP_ID>",
-            comment: "We install the tvOS React Native build, then prepare the app.",
+            comment:
+              "We install the tvOS React Native build, then prepare the app.",
           },
           {
             cmd: '/bin/bash -c "$(curl -fsSL https://applicaster-dev-setup.vercel.app/setup/tvos/v14/setup.sh)"',
@@ -47,7 +48,8 @@ export const tvos: PlatformVersions = {
           },
           {
             cmd: "git fetch --tags --force --quiet",
-            comment: "We fetch the tags published on the remote, replacing the local copies of tags that were moved upstream.",
+            comment:
+              "We fetch the tags published on the remote, replacing the local copies of tags that were moved upstream.",
           },
           {
             cmd: "git checkout \"$(git tag --sort=-v:refname | grep -m1 -E '^10\\.0\\.[0-9]+$')\"",
@@ -90,7 +92,8 @@ export const tvos: PlatformVersions = {
           },
           {
             cmd: "yarn && yarn add react-native@npm:react-native-tvos@0.77.2-1 && yarn zapplicaster prepare -a -b <APP_ID>",
-            comment: "We install the tvOS React Native build, then prepare the app.",
+            comment:
+              "We install the tvOS React Native build, then prepare the app.",
           },
           {
             cmd: '/bin/bash -c "$(curl -fsSL https://applicaster-dev-setup.vercel.app/setup/tvos/v15/setup.sh)"',
@@ -115,7 +118,8 @@ export const tvos: PlatformVersions = {
           },
           {
             cmd: "git fetch --tags --force --quiet",
-            comment: "We fetch the tags published on the remote, replacing the local copies of tags that were moved upstream.",
+            comment:
+              "We fetch the tags published on the remote, replacing the local copies of tags that were moved upstream.",
           },
           {
             cmd: "git checkout \"$(git tag --sort=-v:refname | grep -m1 -E '^10\\.0\\.[0-9]+$')\"",
@@ -162,7 +166,8 @@ export const tvos: PlatformVersions = {
           },
           {
             cmd: "yarn && yarn add react-native@npm:react-native-tvos@0.77.2-1 && yarn zapplicaster prepare -a -b <APP_ID>",
-            comment: "We install the tvOS React Native build, then prepare the app.",
+            comment:
+              "We install the tvOS React Native build, then prepare the app.",
           },
           {
             cmd: '/bin/bash -c "$(curl -fsSL https://applicaster-dev-setup.vercel.app/setup/tvos/v16/setup.sh)"',
@@ -222,7 +227,8 @@ export const tvos: PlatformVersions = {
           },
           {
             cmd: "yarn && yarn add react-native@npm:react-native-tvos@0.77.2-1 && yarn zapplicaster prepare -a -b <APP_ID>",
-            comment: "We install the tvOS React Native build, then prepare the app.",
+            comment:
+              "We install the tvOS React Native build, then prepare the app.",
           },
           {
             cmd: '/bin/bash -c "$(curl -fsSL https://applicaster-dev-setup.vercel.app/setup/tvos/v17/setup.sh)"',

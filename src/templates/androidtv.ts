@@ -85,11 +85,13 @@ export const androidtv: PlatformVersions = {
           },
           {
             cmd: "yarn build:ts && yarn build:android_tv && yarn build:hermes:android",
-            comment: "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
+            comment:
+              "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
           },
           {
             cmd: "cp ./android/main.hbc ../zapp-platform-android/app/src/tvGoogle/assets",
-            comment: "We copy the Hermes bundle into the Android TV app assets.",
+            comment:
+              "We copy the Hermes bundle into the Android TV app assets.",
           },
           {
             cmd: "cd ${HOME}/projects/applicaster/androidtv/zapp-platform-android",
@@ -199,11 +201,13 @@ export const androidtv: PlatformVersions = {
           },
           {
             cmd: "yarn build:ts && yarn build:android_tv && yarn build:hermes:android",
-            comment: "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
+            comment:
+              "We build TypeScript, the Android TV bundle, and the Hermes bytecode.",
           },
           {
             cmd: "cp ./android/main.hbc ../zapp-platform-android/app/src/tvGoogle/assets",
-            comment: "We copy the Hermes bundle into the Android TV app assets.",
+            comment:
+              "We copy the Hermes bundle into the Android TV app assets.",
           },
           {
             cmd: "cd ${HOME}/projects/applicaster/androidtv/zapp-platform-android",
@@ -325,11 +329,13 @@ export const androidtv: PlatformVersions = {
           },
           {
             cmd: "yarn build:ts && yarn build:android && yarn build:hermes:android",
-            comment: "We build TypeScript, the Android bundle, and the Hermes bytecode.",
+            comment:
+              "We build TypeScript, the Android bundle, and the Hermes bytecode.",
           },
           {
             cmd: "cp ./android/main.hbc ../zapp-platform-android/app/src/tvGoogle/assets",
-            comment: "We copy the Hermes bundle into the Android TV app assets.",
+            comment:
+              "We copy the Hermes bundle into the Android TV app assets.",
           },
           {
             cmd: "cd ${HOME}/projects/applicaster/androidtv/zapp-platform-android",
@@ -447,11 +453,13 @@ export const androidtv: PlatformVersions = {
           },
           {
             cmd: "yarn build:ts && yarn build:android && yarn build:hermes:android",
-            comment: "We build TypeScript, the Android bundle, and the Hermes bytecode.",
+            comment:
+              "We build TypeScript, the Android bundle, and the Hermes bytecode.",
           },
           {
             cmd: "cp ./android/main.hbc ../zapp-platform-android/app/src/tvGoogle/assets",
-            comment: "We copy the Hermes bundle into the Android TV app assets.",
+            comment:
+              "We copy the Hermes bundle into the Android TV app assets.",
           },
           {
             cmd: "cd ${HOME}/projects/applicaster/androidtv/zapp-platform-android",

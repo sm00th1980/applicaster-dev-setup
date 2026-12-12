@@ -18,13 +18,7 @@ export type PlatformTemplate = {
 export type QuickBrickVersion = "v14" | "v15" | "v16" | "v17";
 
 export type PlatformId =
-  | "ios"
-  | "android"
-  | "tvos"
-  | "androidtv"
-  | "firetv"
-  | "samsung"
-  | "lg";
+  "ios" | "android" | "tvos" | "androidtv" | "firetv" | "samsung" | "lg";
 
 // every QuickBrick version of a single platform
 export type PlatformVersions = Record<QuickBrickVersion, PlatformTemplate>;

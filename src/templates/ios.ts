@@ -43,7 +43,8 @@ export const ios: PlatformVersions = {
           },
           {
             cmd: "git fetch --tags --force --quiet",
-            comment: "We fetch the tags published on the remote, replacing the local copies of tags that were moved upstream.",
+            comment:
+              "We fetch the tags published on the remote, replacing the local copies of tags that were moved upstream.",
           },
           {
             cmd: "git checkout \"$(git tag --sort=-v:refname | grep -m1 -E '^10\\.0\\.[0-9]+$')\"",
@@ -103,7 +104,8 @@ export const ios: PlatformVersions = {
           },
           {
             cmd: "git fetch --tags --force --quiet",
-            comment: "We fetch the tags published on the remote, replacing the local copies of tags that were moved upstream.",
+            comment:
+              "We fetch the tags published on the remote, replacing the local copies of tags that were moved upstream.",
           },
           {
             cmd: "git checkout \"$(git tag --sort=-v:refname | grep -m1 -E '^10\\.0\\.[0-9]+$')\"",

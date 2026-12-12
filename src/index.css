@@ -1,9 +1,9 @@
 body {
-	margin: 0;
-	min-width: 320px;
-	min-height: 100vh;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
 }
 
 .tooltip.command-tip {
-	--bs-tooltip-max-width: 28rem;
+  --bs-tooltip-max-width: 28rem;
 }

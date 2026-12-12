@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { z } from "zod";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
@@ -20,6 +20,13 @@ import {
 } from "./templates";
 
 const uuidSchema = z.string().uuid();
+
+const appError = (value: string): string =>
+  !value || uuidSchema.safeParse(value).success ? "" : "Invalid UUID format";
+
+// ?id= pre-fills the field, so it is read on mount instead of in an effect
+const urlAppId = (): string =>
+  new URLSearchParams(window.location.search).get("id") ?? "";
 
 const PLATFORM_ORDER: PlatformId[] = [
   "ios",
@@ -47,8 +54,8 @@ const getPlatformLabel = (platformId: string) =>
 const isLast = (index: number, length: number) => index + 1 >= length;
 
 function App() {
-  const [appId, setAppId] = useState<string>("");
-  const [appIdError, setAppIdError] = useState<string>("");
+  const [appId, setAppId] = useState<string>(urlAppId);
+  const [appIdError, setAppIdError] = useState<string>(() => appError(appId));
 
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformId>(
     PLATFORM_ORDER[0],
@@ -63,21 +70,6 @@ function App() {
     lineIndex?: number;
   } | null>(null);
 
-  // Parse URL for id parameter on mount
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const urlId = params.get("id");
-    if (urlId) {
-      setAppId(urlId);
-      const result = uuidSchema.safeParse(urlId);
-      if (result.success) {
-        setAppIdError("");
-      } else {
-        setAppIdError("Invalid UUID format");
-      }
-    }
-  }, []);
-
   // Generate commands for the selected platform and version
   const chosenTemplate = useMemo((): PlatformTemplate | null => {
     if (!appId || appIdError) return null;
@@ -87,23 +79,10 @@ function App() {
     );
   }, [appId, appIdError, selectedPlatform, selectedVersion]);
 
-  const validateAppId = useCallback((value: string) => {
-    const result = uuidSchema.safeParse(value);
-    if (!value) {
-      setAppIdError("");
-      return;
-    }
-    if (!result.success) {
-      setAppIdError("Invalid UUID format");
-    } else {
-      setAppIdError("");
-    }
-  }, []);
-
   const handleAppIdChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setAppId(value);
-    validateAppId(value);
+    setAppIdError(appError(value));
   };
 
   const copyToClipboard = useCallback(async (text: string) => {

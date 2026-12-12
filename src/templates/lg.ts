@@ -35,7 +35,8 @@ export const lg: PlatformVersions = {
           },
           {
             cmd: 'yarn build:ts && NODE_OPTIONS="--openssl-legacy-provider --use-openssl-ca" yarn build:web',
-            comment: "We build TypeScript and the web bundle with the legacy OpenSSL provider.",
+            comment:
+              "We build TypeScript and the web bundle with the legacy OpenSSL provider.",
           },
         ],
       },
@@ -83,7 +84,8 @@ export const lg: PlatformVersions = {
           },
           {
             cmd: 'yarn build:ts && NODE_OPTIONS="--openssl-legacy-provider --use-openssl-ca" yarn build:web',
-            comment: "We build TypeScript and the web bundle with the legacy OpenSSL provider.",
+            comment:
+              "We build TypeScript and the web bundle with the legacy OpenSSL provider.",
           },
         ],
       },
