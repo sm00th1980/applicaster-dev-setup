@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -17,6 +18,7 @@ import {
 const APP_ID = "dae0baf4-262d-41b0-9044-37de74982a6f";
 
 const writeText = vi.fn();
+const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 
 const appIdInput = () =>
   screen.getByPlaceholderText("dae0baf4-262d-41b0-9044-37de74982a6f");
@@ -53,7 +55,11 @@ beforeEach(() => {
   window.history.replaceState(null, "", "/");
 });
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  consoleError.mockClear();
+  vi.useRealTimers();
+});
 
 describe("App", () => {
   it("asks for an APP_ID before showing anything", () => {
@@ -125,6 +131,44 @@ describe("App", () => {
     expect(await screen.findByRole("button", { name: "Copied!" })).toBeTruthy();
   });
 
+  it("refuses to claim success when the clipboard rejects a command", async () => {
+    writeText.mockRejectedValue(new Error("clipboard unavailable"));
+    render(<App />);
+    fireEvent.change(appIdInput(), { target: { value: APP_ID } });
+    const input = commandInputs().find(
+      (candidate) => candidate.value === "yarn start",
+    );
+    const row = input?.closest(".input-group");
+    if (!(row instanceof HTMLElement))
+      throw new Error("no row for 'yarn start'");
+
+    fireEvent.click(within(row).getByRole("button", { name: "Copy" }));
+
+    expect(
+      await screen.findByRole("button", { name: "Copy failed!" }),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Copied!" })).toBeNull();
+    expect(consoleError).toHaveBeenCalledWith(
+      "Failed to copy:",
+      expect.any(Error),
+    );
+  });
+
+  it("refuses to claim success when the clipboard rejects a group", async () => {
+    writeText.mockRejectedValue(new Error("clipboard unavailable"));
+    render(<App />);
+    fireEvent.change(appIdInput(), { target: { value: APP_ID } });
+
+    fireEvent.click(groupButtons()[0]);
+
+    expect(
+      await screen.findByRole("button", { name: "Copy failed!" }),
+    ).toBeTruthy();
+    expect(
+      screen.queryByRole("button", { name: "Copied as group!" }),
+    ).toBeNull();
+  });
+
   it("copies a whole group as one && chain of commands", async () => {
     render(<App />);
     fireEvent.change(appIdInput(), { target: { value: APP_ID } });
@@ -140,6 +184,24 @@ describe("App", () => {
     expect(
       await screen.findByRole("button", { name: "Copied as group!" }),
     ).toBeTruthy();
+  });
+
+  it("reverts the copy badge after two seconds", async () => {
+    vi.useFakeTimers();
+    render(<App />);
+    fireEvent.change(appIdInput(), { target: { value: APP_ID } });
+    const button = groupButtons()[0];
+
+    fireEvent.click(button);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(button.textContent?.trim()).toBe("Copied as group!");
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2000);
+    });
+    expect(button.textContent?.trim()).toBe("Copy as group");
   });
 
   it("prefills the APP_ID from the ?id= url parameter", async () => {

@@ -14,10 +14,10 @@ export default defineConfig({
       // entry point mounts App; types.ts declares no runtime code
       exclude: ["src/main.tsx", "src/templates/types.ts"],
       thresholds: {
-        statements: 90,
-        branches: 90,
+        statements: 95,
+        branches: 95,
         functions: 90,
-        lines: 93,
+        lines: 100,
       },
     },
   },

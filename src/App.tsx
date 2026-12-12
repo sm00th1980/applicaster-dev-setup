@@ -38,7 +38,7 @@ const PLATFORM_ORDER: PlatformId[] = [
   "lg",
 ];
 
-const PLATFORM_LABELS: Record<string, string> = {
+const PLATFORM_LABELS: Record<PlatformId, string> = {
   ios: "iOS",
   android: "Android",
   tvos: "tvOS",
@@ -48,10 +48,9 @@ const PLATFORM_LABELS: Record<string, string> = {
   lg: "LG(webOS)",
 };
 
-const getPlatformLabel = (platformId: string) =>
-  PLATFORM_LABELS[platformId] ?? platformId;
-
 const isLast = (index: number, length: number) => index + 1 >= length;
+
+type CopyStatus = "idle" | "copied" | "failed";
 
 function App() {
   const [appId, setAppId] = useState<string>(urlAppId);
@@ -68,6 +67,7 @@ function App() {
     platformId: string;
     groupIndex?: number;
     lineIndex?: number;
+    failed: boolean;
   } | null>(null);
 
   // Generate commands for the selected platform and version
@@ -85,13 +85,18 @@ function App() {
     setAppIdError(appError(value));
   };
 
-  const copyToClipboard = useCallback(async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch (err) {
-      console.error("Failed to copy:", err);
-    }
-  }, []);
+  const copyToClipboard = useCallback(
+    async (text: string): Promise<boolean> => {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {
+        console.error("Failed to copy:", err);
+        return false;
+      }
+    },
+    [],
+  );
 
   const handleCopyLine = useCallback(
     async (
@@ -100,8 +105,14 @@ function App() {
       lineIndex: number,
       groupIndex: number,
     ) => {
-      await copyToClipboard(cmd);
-      setCopiedState({ type: "line", platformId, lineIndex, groupIndex });
+      const failed = !(await copyToClipboard(cmd));
+      setCopiedState({
+        type: "line",
+        platformId,
+        lineIndex,
+        groupIndex,
+        failed,
+      });
       setTimeout(() => setCopiedState(null), 2000);
     },
     [copyToClipboard],
@@ -110,38 +121,36 @@ function App() {
   const handleCopyGroup = useCallback(
     async (platformId: string, commands: Command[], groupIndex: number) => {
       const combined = commands.map((command) => command.cmd).join(" && ");
-      await copyToClipboard(combined);
-      setCopiedState({ type: "group", platformId, groupIndex });
+      const failed = !(await copyToClipboard(combined));
+      setCopiedState({ type: "group", platformId, groupIndex, failed });
       setTimeout(() => setCopiedState(null), 2000);
     },
     [copyToClipboard],
   );
 
-  const isCopied = (
+  // which copy button, if any, is reporting the outcome of the last copy
+  const copyStatus = (
     type: "line" | "group",
     platformId: string,
     groupIndex?: number,
     lineIndex?: number,
-  ) => {
+  ): CopyStatus => {
     if (
       !copiedState ||
       copiedState.type !== type ||
       copiedState.platformId !== platformId
     ) {
-      return false;
-    }
-    if (type === "group") {
-      return copiedState.groupIndex === groupIndex;
+      return "idle";
     }
 
-    if (type === "line") {
-      return (
-        copiedState.groupIndex === groupIndex &&
-        copiedState.lineIndex === lineIndex
-      );
-    }
+    const matches =
+      type === "line"
+        ? copiedState.groupIndex === groupIndex &&
+          copiedState.lineIndex === lineIndex
+        : copiedState.groupIndex === groupIndex;
 
-    return false;
+    if (!matches) return "idle";
+    return copiedState.failed ? "failed" : "copied";
   };
 
   return (
@@ -183,7 +192,7 @@ function App() {
             >
               {PLATFORM_ORDER.map((platformId) => (
                 <option value={platformId} key={platformId}>
-                  {getPlatformLabel(platformId)}
+                  {PLATFORM_LABELS[platformId]}
                 </option>
               ))}
             </Form.Select>
@@ -218,113 +227,143 @@ function App() {
       {/* Generated Commands */}
       {chosenTemplate &&
         !appIdError &&
-        chosenTemplate.groups.map((group, groupIndex) => (
-          <Row key={groupIndex}>
-            <Col>
-              <Card key={groupIndex} className="mb-4">
-                <Card.Header>
-                  <Row>
-                    <Col md={12} className="d-flex justify-content-between">
-                      <div className="d-flex align-items-center">
-                        <h6 className="mb-0">{group.name}</h6>
-                      </div>
+        chosenTemplate.groups.map((group, groupIndex) => {
+          const groupStatus = copyStatus(
+            "group",
+            chosenTemplate.id,
+            groupIndex,
+          );
+          return (
+            <Row key={groupIndex}>
+              <Col>
+                <Card key={groupIndex} className="mb-4">
+                  <Card.Header>
+                    <Row>
+                      <Col md={12} className="d-flex justify-content-between">
+                        <div className="d-flex align-items-center">
+                          <h6 className="mb-0">{group.name}</h6>
+                        </div>
 
-                      {isCopied("group", chosenTemplate.id, groupIndex) ? (
-                        <Button variant="outline-secondary" size="sm">
-                          Copied as group!
-                        </Button>
-                      ) : (
-                        <Button
-                          variant="outline-secondary"
-                          size="sm"
-                          onClick={() =>
-                            handleCopyGroup(
-                              chosenTemplate.id,
-                              group.commands,
-                              groupIndex,
-                            )
-                          }
-                        >
-                          Copy as group
-                        </Button>
-                      )}
-                    </Col>
-                  </Row>
-                </Card.Header>
-
-                <Card.Body>
-                  <div key={groupIndex} className="">
-                    {group.commands.map((entry, lineIndex) => (
-                      <InputGroup
-                        key={lineIndex}
-                        className={
-                          isLast(lineIndex, group.commands.length) ? "" : "mb-3"
-                        }
-                      >
-                        <OverlayTrigger
-                          placement="top-start"
-                          overlay={
-                            <Tooltip
-                              id={`${chosenTemplate.id}-${groupIndex}-${lineIndex}-tip`}
-                              className="command-tip"
-                            >
-                              {entry.comment}
-                            </Tooltip>
-                          }
-                        >
+                        {groupStatus === "idle" ? (
                           <Button
                             variant="outline-secondary"
                             size="sm"
-                            aria-label={entry.comment}
-                            style={{ cursor: "help" }}
-                          >
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="16"
-                              height="16"
-                              fill="currentColor"
-                              viewBox="0 0 16 16"
-                              aria-hidden="true"
-                            >
-                              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
-                              <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
-                            </svg>
-                          </Button>
-                        </OverlayTrigger>
-                        <Form.Control readOnly value={entry.cmd} />
-                        {isCopied(
-                          "line",
-                          chosenTemplate.id,
-                          groupIndex,
-                          lineIndex,
-                        ) ? (
-                          <Button variant="outline-success" size="sm">
-                            Copied!
-                          </Button>
-                        ) : (
-                          <Button
-                            variant="outline-success"
-                            size="sm"
                             onClick={() =>
-                              handleCopyLine(
+                              handleCopyGroup(
                                 chosenTemplate.id,
-                                entry.cmd,
-                                lineIndex,
+                                group.commands,
                                 groupIndex,
                               )
                             }
                           >
-                            Copy
+                            Copy as group
+                          </Button>
+                        ) : (
+                          <Button
+                            variant={
+                              groupStatus === "copied"
+                                ? "outline-secondary"
+                                : "outline-danger"
+                            }
+                            size="sm"
+                          >
+                            {groupStatus === "copied"
+                              ? "Copied as group!"
+                              : "Copy failed!"}
                           </Button>
                         )}
-                      </InputGroup>
-                    ))}
-                  </div>
-                </Card.Body>
-              </Card>
-            </Col>
-          </Row>
-        ))}
+                      </Col>
+                    </Row>
+                  </Card.Header>
+
+                  <Card.Body>
+                    <div key={groupIndex} className="">
+                      {group.commands.map((entry, lineIndex) => {
+                        const status = copyStatus(
+                          "line",
+                          chosenTemplate.id,
+                          groupIndex,
+                          lineIndex,
+                        );
+                        return (
+                          <InputGroup
+                            key={lineIndex}
+                            className={
+                              isLast(lineIndex, group.commands.length)
+                                ? ""
+                                : "mb-3"
+                            }
+                          >
+                            <OverlayTrigger
+                              placement="top-start"
+                              overlay={
+                                <Tooltip
+                                  id={`${chosenTemplate.id}-${groupIndex}-${lineIndex}-tip`}
+                                  className="command-tip"
+                                >
+                                  {entry.comment}
+                                </Tooltip>
+                              }
+                            >
+                              <Button
+                                variant="outline-secondary"
+                                size="sm"
+                                aria-label={entry.comment}
+                                style={{ cursor: "help" }}
+                              >
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="16"
+                                  height="16"
+                                  fill="currentColor"
+                                  viewBox="0 0 16 16"
+                                  aria-hidden="true"
+                                >
+                                  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                  <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
+                                </svg>
+                              </Button>
+                            </OverlayTrigger>
+                            <Form.Control readOnly value={entry.cmd} />
+                            {status === "idle" ? (
+                              <Button
+                                variant="outline-success"
+                                size="sm"
+                                onClick={() =>
+                                  handleCopyLine(
+                                    chosenTemplate.id,
+                                    entry.cmd,
+                                    lineIndex,
+                                    groupIndex,
+                                  )
+                                }
+                              >
+                                Copy
+                              </Button>
+                            ) : (
+                              <Button
+                                variant={
+                                  status === "copied"
+                                    ? "outline-success"
+                                    : "outline-danger"
+                                }
+                                size="sm"
+                              >
+                                {status === "copied"
+                                  ? "Copied!"
+                                  : "Copy failed!"}
+                              </Button>
+                            )}
+                          </InputGroup>
+                        );
+                      })}
+                    </div>
+                  </Card.Body>
+                </Card>
+              </Col>
+            </Row>
+          );
+        })}
 
       {/* Empty state when no APP_ID or invalid */}
       {(!appId || appIdError) && (
