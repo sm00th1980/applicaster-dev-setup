@@ -8,17 +8,35 @@ export const lg: PlatformVersions = {
       {
         name: "QuickBrick setup",
         commands: [
-          "cd ${HOME}/projects/applicaster/lg/QuickBrick",
-          "git reset --hard HEAD && git clean -xfd",
-          "yarn && yarn zapplicaster prepare -a <APP_ID>",
-          "yarn start:web",
+          {
+            cmd: "cd ${HOME}/projects/applicaster/lg/QuickBrick",
+            comment: "We open the LG TV QuickBrick project.",
+          },
+          {
+            cmd: "git reset --hard HEAD && git clean -xfd",
+            comment: "We discard local changes and untracked files.",
+          },
+          {
+            cmd: "yarn && yarn zapplicaster prepare -a <APP_ID>",
+            comment: "We install dependencies and prepare the app.",
+          },
+          {
+            cmd: "yarn start:web",
+            comment: "We start the web packager.",
+          },
         ],
       },
       {
         name: "TS and build",
         commands: [
-          "cd ${HOME}/projects/applicaster/lg/QuickBrick",
-          'yarn build:ts && NODE_OPTIONS="--openssl-legacy-provider --use-openssl-ca" yarn build:web',
+          {
+            cmd: "cd ${HOME}/projects/applicaster/lg/QuickBrick",
+            comment: "We open the LG TV QuickBrick project.",
+          },
+          {
+            cmd: 'yarn build:ts && NODE_OPTIONS="--openssl-legacy-provider --use-openssl-ca" yarn build:web',
+            comment: "We build TypeScript and the web bundle with the legacy OpenSSL provider.",
+          },
         ],
       },
     ],
@@ -30,19 +48,43 @@ export const lg: PlatformVersions = {
       {
         name: "QuickBrick setup",
         commands: [
-          "cd ${HOME}/projects/applicaster/lg/QuickBrick",
-          "git reset --hard HEAD && git clean -xfd",
-          "nvm use 24",
-          "yarn && yarn zapplicaster prepare -a <APP_ID>",
-          "yarn start:web",
+          {
+            cmd: "cd ${HOME}/projects/applicaster/lg/QuickBrick",
+            comment: "We open the LG TV QuickBrick project.",
+          },
+          {
+            cmd: "git reset --hard HEAD && git clean -xfd",
+            comment: "We discard local changes and untracked files.",
+          },
+          {
+            cmd: "nvm use 24",
+            comment: "We switch to Node 24.",
+          },
+          {
+            cmd: "yarn && yarn zapplicaster prepare -a <APP_ID>",
+            comment: "We install dependencies and prepare the app.",
+          },
+          {
+            cmd: "yarn start:web",
+            comment: "We start the web packager.",
+          },
         ],
       },
       {
         name: "TS and build",
         commands: [
-          "cd ${HOME}/projects/applicaster/lg/QuickBrick",
-          "nvm use 24",
-          'yarn build:ts && NODE_OPTIONS="--openssl-legacy-provider --use-openssl-ca" yarn build:web',
+          {
+            cmd: "cd ${HOME}/projects/applicaster/lg/QuickBrick",
+            comment: "We open the LG TV QuickBrick project.",
+          },
+          {
+            cmd: "nvm use 24",
+            comment: "We switch to Node 24.",
+          },
+          {
+            cmd: 'yarn build:ts && NODE_OPTIONS="--openssl-legacy-provider --use-openssl-ca" yarn build:web',
+            comment: "We build TypeScript and the web bundle with the legacy OpenSSL provider.",
+          },
         ],
       },
     ],
@@ -54,19 +96,43 @@ export const lg: PlatformVersions = {
       {
         name: "QuickBrick setup",
         commands: [
-          "cd ${HOME}/projects/applicaster/lg/QuickBrick",
-          "git reset --hard HEAD && git clean -xfd",
-          "git checkout release/version-16",
-          "git pull",
-          "yarn && yarn zapplicaster prepare -a <APP_ID>",
-          "yarn start",
+          {
+            cmd: "cd ${HOME}/projects/applicaster/lg/QuickBrick",
+            comment: "We open the LG TV QuickBrick project.",
+          },
+          {
+            cmd: "git reset --hard HEAD && git clean -xfd",
+            comment: "We discard local changes and untracked files.",
+          },
+          {
+            cmd: "git checkout release/version-16",
+            comment: "We check out release/version-16.",
+          },
+          {
+            cmd: "git pull",
+            comment: "We pull the latest commits.",
+          },
+          {
+            cmd: "yarn && yarn zapplicaster prepare -a <APP_ID>",
+            comment: "We install dependencies and prepare the app.",
+          },
+          {
+            cmd: "yarn start",
+            comment: "We start the React Native packager.",
+          },
         ],
       },
       {
         name: "TS and build",
         commands: [
-          "cd ${HOME}/projects/applicaster/lg/QuickBrick",
-          "yarn build:ts && yarn build:web",
+          {
+            cmd: "cd ${HOME}/projects/applicaster/lg/QuickBrick",
+            comment: "We open the LG TV QuickBrick project.",
+          },
+          {
+            cmd: "yarn build:ts && yarn build:web",
+            comment: "We build TypeScript and the web bundle.",
+          },
         ],
       },
     ],
@@ -78,18 +144,39 @@ export const lg: PlatformVersions = {
       {
         name: "QuickBrick setup",
         commands: [
-          "cd ${HOME}/projects/applicaster/lg/QuickBrick",
-          "git reset --hard HEAD && git clean -xfd",
-          "nvm use 24",
-          "yarn && yarn zapplicaster prepare -a <APP_ID>",
-          "yarn start",
+          {
+            cmd: "cd ${HOME}/projects/applicaster/lg/QuickBrick",
+            comment: "We open the LG TV QuickBrick project.",
+          },
+          {
+            cmd: "git reset --hard HEAD && git clean -xfd",
+            comment: "We discard local changes and untracked files.",
+          },
+          {
+            cmd: "nvm use 24",
+            comment: "We switch to Node 24.",
+          },
+          {
+            cmd: "yarn && yarn zapplicaster prepare -a <APP_ID>",
+            comment: "We install dependencies and prepare the app.",
+          },
+          {
+            cmd: "yarn start",
+            comment: "We start the React Native packager.",
+          },
         ],
       },
       {
         name: "TS and build",
         commands: [
-          "cd ${HOME}/projects/applicaster/lg/QuickBrick",
-          "yarn build:ts && yarn build:web",
+          {
+            cmd: "cd ${HOME}/projects/applicaster/lg/QuickBrick",
+            comment: "We open the LG TV QuickBrick project.",
+          },
+          {
+            cmd: "yarn build:ts && yarn build:web",
+            comment: "We build TypeScript and the web bundle.",
+          },
         ],
       },
     ],

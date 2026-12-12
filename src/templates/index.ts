@@ -8,7 +8,7 @@ import { tvos } from "./tvos";
 import type { PlatformTemplate, PlatformTemplates } from "./types";
 
 export type {
-  CommandLine,
+  Command,
   CommandGroup,
   PlatformId,
   PlatformTemplate,
@@ -16,10 +16,6 @@ export type {
   PlatformVersions,
   QuickBrickVersion,
 } from "./types";
-
-function generateCommandLine(line: string, appId: string): string {
-  return line.replaceAll("<APP_ID>", appId);
-}
 
 export function generateCommands(
   template: PlatformTemplate,
@@ -29,7 +25,10 @@ export function generateCommands(
     ...template,
     groups: template.groups.map((group) => ({
       ...group,
-      commands: group.commands.map((cmd) => generateCommandLine(cmd, appId)),
+      commands: group.commands.map((command) => ({
+        ...command,
+        cmd: command.cmd.replaceAll("<APP_ID>", appId),
+      })),
     })),
   };
 }

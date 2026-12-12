@@ -46,11 +46,14 @@
 ## Template Structure in Code
 
 ```ts
-type CommandLine = string;
+type Command = {
+  cmd: string;
+  comment: string;
+};
 
 type CommandGroup = {
   name: string;
-  commands: CommandLine[];
+  commands: Command[];
 };
 
 type PlatformTemplate = {
@@ -70,18 +73,39 @@ const iosTemplate: PlatformTemplate = {
     {
       name: "JS Setup",
       commands: [
-        "cd ${HOME}/projects/applicaster/ios/QuickBrick",
-        "git reset --hard HEAD && git clean -xfd",
-        "yarn && yarn zapplicaster prepare -a <APP_ID>",
-        '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/sm00th1980/applicaster-dev/HEAD/ios/v15/setup.sh)"',
+        {
+          cmd: "cd ${HOME}/projects/applicaster/ios/QuickBrick",
+          comment: "We open the iOS QuickBrick project.",
+        },
+        {
+          cmd: "git reset --hard HEAD && git clean -xfd",
+          comment: "We discard local changes and untracked files.",
+        },
+        {
+          cmd: "yarn && yarn zapplicaster prepare -a <APP_ID>",
+          comment: "We install dependencies and prepare the app.",
+        },
+        {
+          cmd: '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/sm00th1980/applicaster-dev/HEAD/ios/v15/setup.sh)"',
+          comment: "We run the iOS v15 setup script.",
+        },
       ],
     },
     {
       name: "Native Setup",
       commands: [
-        "cd ${HOME}/projects/applicaster/ios/ZappAppleBuilder/ZappiOS/",
-        "git reset --hard HEAD && git clean -xfd",
-        "zapptool -vi <APP_ID> -rn localhost:8081 -pu",
+        {
+          cmd: "cd ${HOME}/projects/applicaster/ios/ZappAppleBuilder/ZappiOS/",
+          comment: "We open the iOS native project.",
+        },
+        {
+          cmd: "git reset --hard HEAD && git clean -xfd",
+          comment: "We discard local changes and untracked files.",
+        },
+        {
+          cmd: "zapptool -vi <APP_ID> -rn localhost:8081 -pu",
+          comment: "We prepare the native Apple workspace for this app.",
+        },
       ],
     },
   ],
@@ -118,6 +142,7 @@ const iosTemplate: PlatformTemplate = {
 ### 5. Command Display
 
 - Commands are displayed **per platform** and **per command group**.
+- Each command carries its own **comment**, shown as a tooltip on the info icon.
 
 **Example:**
 
@@ -153,9 +178,10 @@ Native Setup
 Fewer than 10 templates; a simple replaceAll engine is sufficient:
 
 ```ts
-function generateCommandLine(line: string, appId: string) {
-  return line.replaceAll("<APP_ID>", appId);
-}
+group.commands.map((command) => ({
+  ...command,
+  cmd: command.cmd.replaceAll("<APP_ID>", appId),
+}));
 ```
 
 React + TypeScript ensures type safety.

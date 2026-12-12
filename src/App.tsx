@@ -13,11 +13,11 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import {
   platformTemplates,
   generateCommands,
+  type Command,
   type PlatformId,
   type PlatformTemplate,
   type QuickBrickVersion,
 } from "./templates";
-import { explainCommand } from "./explainCommand";
 
 const uuidSchema = z.string().uuid();
 
@@ -117,11 +117,11 @@ function App() {
   const handleCopyLine = useCallback(
     async (
       platformId: string,
-      command: string,
+      cmd: string,
       lineIndex: number,
       groupIndex: number,
     ) => {
-      await copyToClipboard(command);
+      await copyToClipboard(cmd);
       setCopiedState({ type: "line", platformId, lineIndex, groupIndex });
       setTimeout(() => setCopiedState(null), 2000);
     },
@@ -129,8 +129,8 @@ function App() {
   );
 
   const handleCopyGroup = useCallback(
-    async (platformId: string, commands: string[], groupIndex: number) => {
-      const combined = commands.join(" && ");
+    async (platformId: string, commands: Command[], groupIndex: number) => {
+      const combined = commands.map((command) => command.cmd).join(" && ");
       await copyToClipboard(combined);
       setCopiedState({ type: "group", platformId, groupIndex });
       setTimeout(() => setCopiedState(null), 2000);
@@ -275,7 +275,7 @@ function App() {
 
                 <Card.Body>
                   <div key={groupIndex} className="">
-                    {group.commands.map((command, lineIndex) => (
+                    {group.commands.map((entry, lineIndex) => (
                       <InputGroup
                         key={lineIndex}
                         className={
@@ -289,14 +289,14 @@ function App() {
                               id={`${chosenTemplate.id}-${groupIndex}-${lineIndex}-tip`}
                               className="command-tip"
                             >
-                              {explainCommand(command)}
+                              {entry.comment}
                             </Tooltip>
                           }
                         >
                           <Button
                             variant="outline-secondary"
                             size="sm"
-                            aria-label={explainCommand(command)}
+                            aria-label={entry.comment}
                             style={{ cursor: "help" }}
                           >
                             <svg
@@ -312,7 +312,7 @@ function App() {
                             </svg>
                           </Button>
                         </OverlayTrigger>
-                        <Form.Control readOnly value={command} />
+                        <Form.Control readOnly value={entry.cmd} />
                         {isCopied(
                           "line",
                           chosenTemplate.id,
@@ -329,7 +329,7 @@ function App() {
                             onClick={() =>
                               handleCopyLine(
                                 chosenTemplate.id,
-                                command,
+                                entry.cmd,
                                 lineIndex,
                                 groupIndex,
                               )

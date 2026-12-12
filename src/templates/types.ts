@@ -1,8 +1,12 @@
-export type CommandLine = string;
+// a command together with the note the UI shows for it
+export type Command = {
+  cmd: string;
+  comment: string;
+};
 
 export type CommandGroup = {
   name: string;
-  commands: CommandLine[];
+  commands: Command[];
 };
 
 export type PlatformTemplate = {
