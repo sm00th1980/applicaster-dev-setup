@@ -56,7 +56,17 @@ export const tvos: PlatformVersions = {
             comment: "We switch to the newest stable 10.0.x tag.",
           },
           {
-            cmd: "rvm use 3.4.1 && zapptool -vi <APP_ID> -rn localhost:8081 -pu",
+            cmd: "rvm use 3.4.1",
+            comment:
+              "We switch to the Ruby the native workspace's gems are installed under.",
+          },
+          {
+            cmd: '/bin/bash -c "$(curl -fsSL https://applicaster-dev-setup.vercel.app/setup/apple/prepare-gems.sh)"',
+            comment:
+              "We drop the fastlane plugin gem whose git repo our keys cannot read and install the workspace gems. Without it, pod update dies with `Bundler::GitError: ... is not yet checked out`.",
+          },
+          {
+            cmd: "zapptool -vi <APP_ID> -rn localhost:8081 -pu",
             comment: "We prepare the native Apple workspace for this app.",
           },
         ],
@@ -130,7 +140,17 @@ export const tvos: PlatformVersions = {
             comment: "We switch to Node 24.",
           },
           {
-            cmd: "rvm use 3.4.1 && zapptool -vi <APP_ID> -rn localhost:8081 -pu",
+            cmd: "rvm use 3.4.1",
+            comment:
+              "We switch to the Ruby the native workspace's gems are installed under.",
+          },
+          {
+            cmd: '/bin/bash -c "$(curl -fsSL https://applicaster-dev-setup.vercel.app/setup/apple/prepare-gems.sh)"',
+            comment:
+              "We drop the fastlane plugin gem whose git repo our keys cannot read and install the workspace gems. Without it, pod update dies with `Bundler::GitError: ... is not yet checked out`.",
+          },
+          {
+            cmd: "zapptool -vi <APP_ID> -rn localhost:8081 -pu",
             comment: "We prepare the native Apple workspace for this app.",
           },
         ],
@@ -204,7 +224,17 @@ export const tvos: PlatformVersions = {
             comment: "We pull the latest commits.",
           },
           {
-            cmd: "rvm use 3.4.1 && zapptool -vi <APP_ID> -rn localhost:8081 -pu",
+            cmd: "rvm use 3.4.1",
+            comment:
+              "We switch to the Ruby the native workspace's gems are installed under.",
+          },
+          {
+            cmd: '/bin/bash -c "$(curl -fsSL https://applicaster-dev-setup.vercel.app/setup/apple/prepare-gems.sh)"',
+            comment:
+              "We drop the fastlane plugin gem whose git repo our keys cannot read and install the workspace gems. Without it, pod update dies with `Bundler::GitError: ... is not yet checked out`.",
+          },
+          {
+            cmd: "zapptool -vi <APP_ID> -rn localhost:8081 -pu",
             comment: "We prepare the native Apple workspace for this app.",
           },
         ],
@@ -269,7 +299,17 @@ export const tvos: PlatformVersions = {
             comment: "We switch to Node 24.",
           },
           {
-            cmd: "rvm use 3.4.1 && zapptool -vi <APP_ID> -rn localhost:8081 -pu",
+            cmd: "rvm use 3.4.1",
+            comment:
+              "We switch to the Ruby the native workspace's gems are installed under.",
+          },
+          {
+            cmd: '/bin/bash -c "$(curl -fsSL https://applicaster-dev-setup.vercel.app/setup/apple/prepare-gems.sh)"',
+            comment:
+              "We drop the fastlane plugin gem whose git repo our keys cannot read and install the workspace gems. Without it, pod update dies with `Bundler::GitError: ... is not yet checked out`.",
+          },
+          {
+            cmd: "zapptool -vi <APP_ID> -rn localhost:8081 -pu",
             comment: "We prepare the native Apple workspace for this app.",
           },
         ],
