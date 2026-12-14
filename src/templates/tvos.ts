@@ -66,8 +66,14 @@ export const tvos: PlatformVersions = {
               "We drop the fastlane plugin gem whose git repo our keys cannot read and install the workspace gems. Without it, pod update dies with `Bundler::GitError: ... is not yet checked out`.",
           },
           {
-            cmd: "zapptool -vi <APP_ID> -rn localhost:8081 -pu",
-            comment: "We prepare the native Apple workspace for this app.",
+            cmd: "zapptool -vi <APP_ID> -rn localhost:8081",
+            comment:
+              "We configure the native Apple workspace. No -pu: zapptool captures `pod update` on a pipe it only drains after the process exits, so a cold Pods folder (git clean deletes it) overflows the 64 KiB buffer and both sides wait for each other.",
+          },
+          {
+            cmd: "FASTLANE_SKIP_UPDATE_CHECK=true pod update",
+            comment:
+              "We integrate the pods ourselves, so their output goes to the terminal. FASTLANE_SKIP_UPDATE_CHECK keeps the Podfile's fastlane hook short: its update-check changelog alone is 43 KiB.",
           },
         ],
       },
@@ -150,8 +156,14 @@ export const tvos: PlatformVersions = {
               "We drop the fastlane plugin gem whose git repo our keys cannot read and install the workspace gems. Without it, pod update dies with `Bundler::GitError: ... is not yet checked out`.",
           },
           {
-            cmd: "zapptool -vi <APP_ID> -rn localhost:8081 -pu",
-            comment: "We prepare the native Apple workspace for this app.",
+            cmd: "zapptool -vi <APP_ID> -rn localhost:8081",
+            comment:
+              "We configure the native Apple workspace. No -pu: zapptool captures `pod update` on a pipe it only drains after the process exits, so a cold Pods folder (git clean deletes it) overflows the 64 KiB buffer and both sides wait for each other.",
+          },
+          {
+            cmd: "FASTLANE_SKIP_UPDATE_CHECK=true pod update",
+            comment:
+              "We integrate the pods ourselves, so their output goes to the terminal. FASTLANE_SKIP_UPDATE_CHECK keeps the Podfile's fastlane hook short: its update-check changelog alone is 43 KiB.",
           },
         ],
       },
@@ -234,8 +246,14 @@ export const tvos: PlatformVersions = {
               "We drop the fastlane plugin gem whose git repo our keys cannot read and install the workspace gems. Without it, pod update dies with `Bundler::GitError: ... is not yet checked out`.",
           },
           {
-            cmd: "zapptool -vi <APP_ID> -rn localhost:8081 -pu",
-            comment: "We prepare the native Apple workspace for this app.",
+            cmd: "zapptool -vi <APP_ID> -rn localhost:8081",
+            comment:
+              "We configure the native Apple workspace. No -pu: zapptool captures `pod update` on a pipe it only drains after the process exits, so a cold Pods folder (git clean deletes it) overflows the 64 KiB buffer and both sides wait for each other.",
+          },
+          {
+            cmd: "FASTLANE_SKIP_UPDATE_CHECK=true pod update",
+            comment:
+              "We integrate the pods ourselves, so their output goes to the terminal. FASTLANE_SKIP_UPDATE_CHECK keeps the Podfile's fastlane hook short: its update-check changelog alone is 43 KiB.",
           },
         ],
       },
@@ -309,8 +327,14 @@ export const tvos: PlatformVersions = {
               "We drop the fastlane plugin gem whose git repo our keys cannot read and install the workspace gems. Without it, pod update dies with `Bundler::GitError: ... is not yet checked out`.",
           },
           {
-            cmd: "zapptool -vi <APP_ID> -rn localhost:8081 -pu",
-            comment: "We prepare the native Apple workspace for this app.",
+            cmd: "zapptool -vi <APP_ID> -rn localhost:8081",
+            comment:
+              "We configure the native Apple workspace. No -pu: zapptool captures `pod update` on a pipe it only drains after the process exits, so a cold Pods folder (git clean deletes it) overflows the 64 KiB buffer and both sides wait for each other.",
+          },
+          {
+            cmd: "FASTLANE_SKIP_UPDATE_CHECK=true pod update",
+            comment:
+              "We integrate the pods ourselves, so their output goes to the terminal. FASTLANE_SKIP_UPDATE_CHECK keeps the Podfile's fastlane hook short: its update-check changelog alone is 43 KiB.",
           },
         ],
       },
