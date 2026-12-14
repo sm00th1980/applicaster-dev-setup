@@ -293,6 +293,10 @@ export const ios: PlatformVersions = {
             comment: "We pull the latest commits.",
           },
           {
+            cmd: "nvm use 24",
+            comment: "We switch to Node 24.",
+          },
+          {
             cmd: "rvm use 3.4.1",
             comment:
               "We switch to the Ruby the native workspace's gems are installed under.",
