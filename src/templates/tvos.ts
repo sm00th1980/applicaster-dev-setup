@@ -191,8 +191,13 @@ export const tvos: PlatformVersions = {
             comment: "We discard local changes and untracked files.",
           },
           {
-            cmd: "git checkout master",
-            comment: "We switch to master.",
+            cmd: "git fetch --quiet origin 'refs/heads/release-11.0.*:refs/remotes/origin/release-11.0.*'",
+            comment:
+              "We fetch the release-11.0.x branches published on the remote.",
+          },
+          {
+            cmd: "git checkout \"$(git for-each-ref --sort=-v:refname --format='%(refname:strip=3)' 'refs/remotes/origin/release-11.0.*' | head -n1)\"",
+            comment: "We switch to the newest release-11.0.x branch.",
           },
           {
             cmd: "git pull",
