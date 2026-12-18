@@ -15,7 +15,7 @@ export type PlatformTemplate = {
   groups: CommandGroup[];
 };
 
-export type QuickBrickVersion = "v14" | "v15" | "v16" | "v17";
+export type QuickBrickVersion = "v14" | "v15" | "v16" | "v16.1" | "v17";
 
 export type PlatformId =
   "ios" | "android" | "tvos" | "androidtv" | "firetv" | "samsung" | "lg";

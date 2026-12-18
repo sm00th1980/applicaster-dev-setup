@@ -210,6 +210,9 @@ function App() {
               <option value="v17" key="v17">
                 v17 (current main branch)
               </option>
+              <option value="v16.1" key="v16.1">
+                v16.1
+              </option>
               <option value="v16" key="v16">
                 v16
               </option>

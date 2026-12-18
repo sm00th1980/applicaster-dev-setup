@@ -4,7 +4,7 @@ import type { PlatformId, PlatformTemplate, QuickBrickVersion } from "./types";
 
 export const APP_ID = "dae0baf4-262d-41b0-9044-37de74982a6f";
 
-const versions: QuickBrickVersion[] = ["v14", "v15", "v16", "v17"];
+const versions: QuickBrickVersion[] = ["v14", "v15", "v16", "v16.1", "v17"];
 const platformIds = Object.keys(platformTemplates) as PlatformId[];
 
 export const templateCommands = (template: PlatformTemplate) =>
